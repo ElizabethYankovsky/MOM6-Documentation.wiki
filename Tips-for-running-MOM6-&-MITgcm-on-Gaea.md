@@ -1,6 +1,5 @@
 # Version control with GitHub
-Updating model using GitHub:
-First some useful commands:
+## Useful commands
 `git remote -v` shows where you can fetch and push from, should have GFDL (which is where you’re getting and updating the code from) as well as origin (your personal backup, can have multiple branches). Here is what my output looks like:
 git branch (shows available branches as well as the branch you’re currently on)
 ```
@@ -20,8 +19,8 @@ git branch
 ```
 `git checkout dev/gfdl` switches to the dev/gfdl branch.
 `git log` shows the command history.
-
-First got to MOM6 directory, check which branch you’re on (git branch). Should be your working branch. Switch to dev/gfld:
+## Updating model code using GitHub:
+First got to MOM6 directory, check which branch you’re on: `git branch`. You should be on your working branch. Switch to dev/gfld:
 git checkout dev/gfdl
 Now you want to pull the GFDL version which has all the updates.
 git pull GFDL dev/gfdl
