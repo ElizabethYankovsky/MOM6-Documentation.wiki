@@ -42,5 +42,5 @@ Domain size 1280x1x240: 64 processors
 Domain size 640x900x120: 2560 processors 
 
 
-# Useful commands
+
 
