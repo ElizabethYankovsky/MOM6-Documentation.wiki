@@ -15,7 +15,7 @@ Below, we will examine how to create initial conditions for both Z* and Layer co
 ***
 
 # Initial Conditions
-The initial conditions consist of: topography, forcing values, and temperature and salinity fields. For the Layer case, we must also specify density coordinates and initial layer thicknesses. The topography and forcing files are the same for all four simulations, differences arise in the T and S initial conditions. All of the input files are NetCDF files that should be stored in the `INPUT/` directory within each simulation directory. To see the contents of a NetCDF file, execute `ncdump -h filename.nc`.
+The initial conditions consist of: topography, forcing values, and temperature and salinity fields. For the Layer case, we must also specify density coordinates and initial layer thicknesses. The topography and forcing files are the same regardless of coordinate system, differences arise in the T and S initial conditions. All of the input files are NetCDF files that should be stored in the `INPUT/` directory within each simulation directory. To see the contents of a NetCDF file, execute `ncdump -h filename.nc`.
 ### Topography
 To define the topography, we first specify the following in the MOM_input file:
 ```
