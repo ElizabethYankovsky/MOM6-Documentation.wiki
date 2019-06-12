@@ -277,6 +277,7 @@ variables:
 }
 ```
 3. We have specified the initial temperature and salinities of the layers - now we must specify how thick each layer is (in meters). This is done in `thickness_file.nc`. Again, some layers are initially unfilled, as we have negative buoyancy forcing on the shelf that creates highly dense waters. We therefore initialize the model to have some layers that are initially infinitesimally thin. The parameter `ADJUST_THICKNESS` adjusts all the layers to take into account the topography. 
+
 # Sponge and Tracer
 This experiment is designed to have its own packages for a passive tracer and an offshore sponge. The code for the tracer can be viewed in `MOM6-examples/src/MOM6/src/tracer/RGC_tracer.F90`. The tracer is a passive dye that tags water in the forcing region, tracing it as it propagates offshore and diluting through mixing. Values of the tracer are set to 1.0 at the surface of the forcing region at each time step, and damped to zero within the sponge boundary offshore. The sponge boundary code is located in `MOM6-examples/src/MOM6/src/user/RGC_initialization.F90`. In MOM_input, the following need to be added:
 ```
