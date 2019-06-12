@@ -315,7 +315,7 @@ SPONGE_H_VAR = "h"              ! default = "h"
                                 ! SPONGE_STATE_FILE.
 SPONGE_UV = True                !   [Boolean] default = False
                                 ! Apply sponges in u and v, in addition to tracers.
-USE_RGC_TRACER = True     ! Using my passive tracer configuration.
+USE_RGC_TRACER = True           ! Using RGC passive tracer configuration.
 CONT_SHELF_LENGTH = 15.0        ! Where tracer is set to 1.0 at surface.
 ```
 In order to turn on the sponge, we see that we need the file `sponge_IC.nc`. This is created by running the model with the sponge turned off for one time step. The model will generate an `Initial_state.nc` file which should be renamed to `sponge_IC.nc` and placed within the `INPUT/` directory. Then, the sponge can be turned on (TRUE) and as the model runs it will damp tracers and velocities within the offshore boundary to the initial conditions. The boundary conditions in y are periodic (`REENTRANT_Y = True` in MOM_input), the sponge is only applied offshore in x. 
