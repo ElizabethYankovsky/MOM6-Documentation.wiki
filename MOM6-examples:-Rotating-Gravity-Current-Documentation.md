@@ -9,13 +9,13 @@ The rotating gravity current experiment is meant to simulate an idealized dense 
 3. Dissipation of geostrophic energy and mixing by various mechanisms including symmetric instability, eddy-driven stirring combined with viscous effects, parameterized shear mixing (Jackson shear mixing parameterization is employed), and numerical mixing in the Z* coordinates.
 The test case allows one to examine how different mixing parameterizations, resolutions, and coordinate systems influence representation of rotating gravity current dynamics and instability dynamics.
 
-There are four simulation directories in this test case: `Layersetup_2D`, `Layersetup_3D`, `Zsetup_2D`, and `Zsetup_3D`. All cases are identical with the exception of the coordinate system (layer coordinates in the first two and Z* ALE coordinates in the second two) and dimension. Within each simulation directory there are three Jupyter notebooks for generating the initial conditions. For example, within `Zsetup_2D`: `Initial conditions - 2D Z.ipynb` generates initial temperature and salinity conditions, `Initial conditions - forcing.ipynb` generates the surface forcing initial conditions, and `Initial conditions - topography.ipynb` generates the topography. These codes are written so that a 1D NetCDF file is first read, and then the initial conditions are created from that. Alternatively, one can define all of the initial conditions analytically without reading in existing data. There is also a notebook for basic plotting of the output data, titled `Analysis -- xz fields.ipynb`.
+There are four simulation directories in this test case: `Layersetup_2D`, `Layersetup_3D`, `Zsetup_2D`, and `Zsetup_3D`. All cases are identical with the exception of the coordinate system (layer coordinates in the first two and Z* ALE coordinates in the second two) and dimension. There is also a directory titled `Initial_Conditions` containing IPython notebooks for generating the initial conditions. There are notebooks for the 2D and 3D topography files (identical for Z* and Layer coordinates) titled `2D Initial conditions - topography.ipynb` and `3D Initial conditions - topography.ipynb`. Forcing is also prescribed identically in Z* and Layer coordinates, the notebooks for 2D and 3D are '2D Initial conditions - forcing.ipynb' and `3D Initial conditions - forcing.ipynb`. Finally, there is a notebook for generating initial temperature, salinity, and coordinate files for each case: `Initial conditions - 2D Z*.ipynb`, `Initial conditions - 2D Layer.ipynb`, `Initial conditions - 3D Z*.ipynb`, and `Initial conditions - 3D Layer.ipynb`. These notebooks are written so that a 1D NetCDF file is first read, and then the initial conditions are created from that. Alternatively, one can define all of the initial conditions analytically without reading in existing data. Within the simulation directories there are also notebooks for basic plotting of the output data, titled `Analysis -- xz fields.ipynb` or `Analysis -- xy fields.ipynb`.
 
 Below, we will examine how to create initial conditions for both Z* and layer coordinates (slightly more complicated in the latter), how to modify MOM_input and other runtime features, and how to handle output and restarts. 
 ***
 
 # Initial Conditions
-The initial conditions consist of: topography, a forcing file, and temperature and salinity fields. For the layer case, we must also specify density coordinates. The topography and forcing files are the same for all four simulations, differences arise in the T and S initial conditions. All of the input files are NetCDF files that are stored in the `INPUT/` directory within each simulation directory. To see the contents of a NetCDF file, execute `ncdump -h filename.nc`.
+The initial conditions consist of: topography, forcing values, and temperature and salinity fields. For the layer case, we must also specify density coordinates and initial layer thicknesses. The topography and forcing files are the same for all four simulations, differences arise in the T and S initial conditions. All of the input files are NetCDF files that should be stored in the `INPUT/` directory within each simulation directory. To see the contents of a NetCDF file, execute `ncdump -h filename.nc`.
 ### Topography
 To define the topography, we first specify the following in the MOM_input file:
 ```
@@ -25,7 +25,7 @@ TOPO_FILE = "topog.nc"           ! default = "topog.nc"
 TOPO_VARNAME = "depth"           ! default = "depth"`
                                  ! The name of the bathymetry variable in TOPO_FILE.
 ```
-Use the notebook `Initial conditions - topography.ipynb` to generate the `topog.nc` file for the 2D cases (or topog3D.nc file for the 3D cases). The resulting 2D topog.nc file should contain the following:
+Use the provided IPython notebook to generate the `topog.nc` file for the 2D cases (or topog3D.nc file for the 3D cases). The resulting 2D topog.nc file should contain the following:
 ```
 ncdump -h topog.nc
 netcdf topog {
@@ -137,7 +137,7 @@ variables:
 		SSS:units = "psu" ;
 }
 ```
-This forcing.nc file (or forcing3D.nc for the 3D simulations) is created using `Initial conditions - forcing.ipynb`. 
+This forcing.nc file (or forcing3D.nc for the 3D simulations) is created using the provided IPython notebook. 
 
 Again, the topography and forcing files are generated in the same way regardless of whether we are in Z* or Layer coordinates. We now move on to setting up the initial temperature, salinity, and coordinates. This is done differently based on which coordinate system we are employing.
 
@@ -154,7 +154,7 @@ Z_INIT_ALE_REMAPPING = True          !
 Z_INIT_REMAP_OLD_ALG = False         !
 REMAP_UV_USING_OLD_ALG = False       !
 ```
-The `IC_TS.nc` file is created using the notebooks `Initial conditions - 2D Z.ipynb` or `Initial conditions - 3D Z.ipynb`, for 2D and 3D Z* simulations respectively. `IC_TS.nc` should be stored in the simulation `INPUT/` directory and its header should appear as follows:
+The `IC_TS.nc` file is created using the notebooks `Initial conditions - 2D Z*.ipynb` or `Initial conditions - 3D Z*.ipynb`, for 2D and 3D Z* simulations respectively. `IC_TS.nc` should be stored in the simulation `INPUT/` directory and its header should appear as follows:
 ```
 ncdump -h IC_TS.nc
 netcdf IC_TS {
