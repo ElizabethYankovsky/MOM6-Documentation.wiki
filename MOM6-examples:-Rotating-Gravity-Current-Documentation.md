@@ -324,6 +324,6 @@ There are many additional runtime parameters that may be manipulated within MOM_
 1. Copy the contents out of the `RESTART/` directory into the `INPUT/` directory.
 2. Save all the existing output files from the first 60 days or rename them, otherwise they will be overwritten. 
 3. Edit `input.nml`, changing `input_filename = 'n'` to `input_filename = 'r'`. ('n' stands for 'new', 'r' stands for 'restart'.)
-4. To run for another 1440.0 time units (60 days), edit MOM_input to have DAYMAX = 2880.0. Run the simulation.
+4. To run for another 1440.0 time units (60 days), edit MOM_input to have DAYMAX = 2880.0. Run the simulation (submit `runscript2D` or `runscript3D`)
 
 To control which diagnostics are saved and at what frequency, edit the `diag_table` file. Presently, the experiment is set up to save both Z* or Layer coordinate output as well as remapped Z coordinate output. The former is saved into a `prog.nc` file, the latter into `prog_z.nc`. Output is saved every 6 hours, and not time averaged. The list of all the available diagnostics is in `available_diags.000000`. There are choices corresponding to `ocean_model` (native coordinate output) and `ocean_model_z` (remapped onto Z output). 
