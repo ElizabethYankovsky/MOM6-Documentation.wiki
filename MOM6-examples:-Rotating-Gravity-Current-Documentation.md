@@ -25,7 +25,7 @@ TOPO_FILE = "topog.nc"           ! default = "topog.nc"
 TOPO_VARNAME = "depth"           ! default = "depth"`
                                  ! The name of the bathymetry variable in TOPO_FILE.
 ```
-Use the provided IPython notebook to generate the `topog.nc` file for the 2D cases (or topog3D.nc file for the 3D cases). The resulting 2D topog.nc file should contain the following:
+Use the provided IPython notebook to generate the `topog.nc` file for the 2D cases (or `topog3D.nc` file for the 3D cases). The resulting 2D `topog.nc` file should contain the following:
 ```
 ncdump -h topog.nc
 netcdf topog {
